@@ -2,10 +2,12 @@
 
 import { useState, useMemo, useEffect } from "react"
 import { Info, TrendingDown, TrendingUp, ChevronDown, Share2, Check, RotateCcw } from "lucide-react"
+import { useTranslations, useMessages, useLocale } from "next-intl"
 import { cn } from "@/lib/utils"
 import { evaluateFormula } from "@/lib/tools/formulas"
 import { usePersistedValues } from "@/hooks/usePersistedValues"
 import { useCountUp } from "@/hooks/useCountUp"
+import { getStaticOptionLabel, getStaticFormulaDesc } from "@/lib/tools/static-translations"
 import type { Tool, ToolInput, FormulaResult } from "@/lib/tools/types"
 
 // ── Unit conversion ────────────────────────────────────────────────────────────
@@ -99,6 +101,7 @@ function NumberField({ input, value, displayUnit, onChange }: {
 
 // ── Share button ───────────────────────────────────────────────────────────────
 function ShareButton({ tool, result }: { tool: Tool; result: FormulaResult }) {
+  const t = useTranslations("calculator")
   const [state, setState] = useState<"idle" | "copied">("idle")
 
   async function share() {
@@ -121,7 +124,7 @@ function ShareButton({ tool, result }: { tool: Tool; result: FormulaResult }) {
       className="flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-primary/40 hover:text-primary"
     >
       {state === "copied" ? <Check className="size-3.5 text-primary" /> : <Share2 className="size-3.5" />}
-      {state === "copied" ? "Copied!" : "Share"}
+      {state === "copied" ? t("copied") : t("share")}
     </button>
   )
 }
@@ -133,16 +136,21 @@ function AnimatedValue({ value }: { value: number | string }) {
 }
 
 // ── Results panel ──────────────────────────────────────────────────────────────
-function ResultsPanel({ result, tool }: { result: FormulaResult; tool: Tool }) {
+function ResultsPanel({ result, tool, translatedTitle }: { result: FormulaResult; tool: Tool; translatedTitle: string }) {
+  const locale = useLocale()
+  const messages = useMessages()
+  const fl = (messages.formulaLabels as Record<string, string>) ?? {}
+  const tLabel = (s: string) => fl[s] ?? getStaticFormulaDesc(s, locale)
+
   const twoCol = (result.secondary?.length ?? 0) === 2
   return (
     <div className="flex flex-col gap-3">
       <div className="rounded-xl border border-border bg-card p-5">
         <div className="mb-4 flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="font-semibold text-foreground">{result.primary.title ?? tool.title}</p>
+            <p className="font-semibold text-foreground">{tLabel(result.primary.title ?? translatedTitle)}</p>
             {result.primary.subtitle && (
-              <p className="mt-0.5 text-sm text-muted-foreground">{result.primary.subtitle}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">{tLabel(result.primary.subtitle)}</p>
             )}
           </div>
           <ShareButton tool={tool} result={result} />
@@ -153,7 +161,7 @@ function ResultsPanel({ result, tool }: { result: FormulaResult; tool: Tool }) {
             <AnimatedValue value={result.primary.value} />
           </p>
           <p className="mb-0.5 text-sm font-medium uppercase tracking-widest text-muted-foreground">
-            {result.primary.label}
+            {tLabel(result.primary.label)}
           </p>
         </div>
 
@@ -170,10 +178,10 @@ function ResultsPanel({ result, tool }: { result: FormulaResult; tool: Tool }) {
               <div key={i} className="rounded-xl border border-border bg-card p-4">
                 <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                   {Icon && <Icon className="size-4 text-muted-foreground" />}
-                  {item.label}
+                  {tLabel(item.label)}
                 </p>
                 {item.sublabel && (
-                  <p className="mt-0.5 text-xs text-muted-foreground">{item.sublabel}</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{tLabel(item.sublabel)}</p>
                 )}
                 <p className="mt-2 text-2xl font-bold tabular-nums text-foreground">
                   {typeof item.value === "number" ? item.value.toLocaleString() : item.value}
@@ -187,15 +195,55 @@ function ResultsPanel({ result, tool }: { result: FormulaResult; tool: Tool }) {
       {result.description && (
         <div className="flex gap-3 rounded-xl border border-border bg-muted/30 p-4">
           <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-          <p className="text-sm italic text-muted-foreground">{result.description}</p>
+          <p className="text-sm italic text-muted-foreground">{tLabel(result.description)}</p>
         </div>
       )}
     </div>
   )
 }
 
+// ── Reset button ───────────────────────────────────────────────────────────────
+function ResetButton({ onClick }: { onClick: () => void }) {
+  const t = useTranslations("calculator")
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="mt-auto flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
+    >
+      <RotateCcw className="size-3.5" />
+      {t("resetDefaults")}
+    </button>
+  )
+}
+
+// ── Empty results ───────────────────────────────────────────────────────────────
+function EmptyResults() {
+  const t = useTranslations("calculator")
+  return (
+    <div className="flex items-center justify-center rounded-xl border border-dashed border-border p-10 text-sm text-muted-foreground">
+      {t("fillDetails")}
+    </div>
+  )
+}
+
 // ── Main component ─────────────────────────────────────────────────────────────
 export function CalculatorTool({ tool }: { tool: Tool }) {
+  const locale = useLocale()
+  const messages = useMessages()
+  const inputMessages = (messages.toolInputs as Record<string, string>) ?? {}
+  const toolDataMessages = (messages.toolData as Record<string, { title?: string }>) ?? {}
+  const translatedTitle = toolDataMessages[tool.slug]?.title ?? tool.title
+
+  function translateInput(input: ToolInput): ToolInput {
+    const label = inputMessages[input.id] ?? input.label
+    const options = input.options?.map((opt) => ({
+      ...opt,
+      label: inputMessages[opt.label.toLowerCase()] ?? getStaticOptionLabel(opt.label, locale),
+    }))
+    return { ...input, label, ...(options ? { options } : {}) }
+  }
+
   const initialValues = useMemo(() => {
     const vals: Record<string, string | number> = {}
     for (const input of tool.inputs ?? []) {
@@ -261,8 +309,8 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
     setValues((p) => ({ ...p, [id]: v }))
   }
 
-  const toggles = (tool.inputs ?? []).filter((i) => i.type === "toggle")
-  const rest = (tool.inputs ?? []).filter((i) => i.type !== "toggle")
+  const toggles = (tool.inputs ?? []).filter((i) => i.type === "toggle").map(translateInput)
+  const rest = (tool.inputs ?? []).filter((i) => i.type !== "toggle").map(translateInput)
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
@@ -321,23 +369,14 @@ export function CalculatorTool({ tool }: { tool: Tool }) {
           )
         })}
 
-        <button
-          type="button"
-          onClick={() => setValues({ ...initialValues })}
-          className="mt-auto flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
-        >
-          <RotateCcw className="size-3.5" />
-          Reset to defaults
-        </button>
+        <ResetButton onClick={() => setValues({ ...initialValues })} />
       </div>
 
       {/* results */}
       {result ? (
-        <ResultsPanel result={result} tool={tool} />
+        <ResultsPanel result={result} tool={tool} translatedTitle={translatedTitle} />
       ) : (
-        <div className="flex items-center justify-center rounded-xl border border-dashed border-border p-10 text-sm text-muted-foreground">
-          Fill in your details to see results
-        </div>
+        <EmptyResults />
       )}
     </div>
   )
