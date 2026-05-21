@@ -1,11 +1,13 @@
 "use client"
 
 import { useState, useMemo, useRef, useEffect, useCallback } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/i18n/navigation"
 import { Search, X, ArrowRight, TrendingUp, Clock } from "lucide-react"
+import { useTranslations, useMessages } from "next-intl"
 import { cn } from "@/lib/utils"
 import { searchTools, getTrendingTools, getToolBySlug } from "@/lib/tools/utils"
 import { categoryMeta } from "@/lib/tools/registry"
+import { getToolTitle, getToolDescription, extractToolMessages } from "@/lib/tools/i18n"
 import type { Tool } from "@/lib/tools/types"
 
 function Highlight({ text, query }: { text: string; query: string }) {
@@ -24,6 +26,10 @@ function Highlight({ text, query }: { text: string; query: string }) {
 }
 
 export function SearchBar() {
+  const t = useTranslations("search")
+  const tCat = useTranslations("categoryLabels")
+  const messages = useMessages()
+  const toolMessages = extractToolMessages(messages as Record<string, unknown>)
   const [query, setQuery] = useState("")
   const [open, setOpen] = useState(false)
   const [cursor, setCursor] = useState(-1)
@@ -117,7 +123,7 @@ export function SearchBar() {
             onChange={(e) => { setQuery(e.target.value); setCursor(-1) }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
-            placeholder="Search tools... (TDEE, body fat, sleep, macro...)"
+            placeholder={t("placeholder")}
             className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
           />
           {query && (
@@ -125,7 +131,7 @@ export function SearchBar() {
               type="button"
               onClick={() => { setQuery(""); setCursor(-1); inputRef.current?.focus() }}
               className="rounded-md p-0.5 text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="Clear search"
+              aria-label={t("clearSearch")}
             >
               <X className="size-4" />
             </button>
@@ -138,14 +144,14 @@ export function SearchBar() {
               {query.trim().length === 0 ? (
                 <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {recentTools.length > 0 ? (
-                    <><Clock className="size-3" /> Recently Visited</>
+                    <><Clock className="size-3" /> {t("recentlyVisited")}</>
                   ) : (
-                    <><TrendingUp className="size-3" /> Trending Tools</>
+                    <><TrendingUp className="size-3" /> {t("trendingTools")}</>
                   )}
                 </p>
               ) : (
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {results.length} result{results.length !== 1 ? "s" : ""}
+                  {t("results", { count: results.length })}
                 </p>
               )}
               <kbd className="hidden rounded border border-border bg-muted px-1.5 py-0.5 text-xs text-muted-foreground sm:inline">
@@ -165,7 +171,7 @@ export function SearchBar() {
                     <li key={tool.slug}>
                       {isFirstTrending && (
                         <div className="flex items-center gap-1.5 border-t border-border px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                          <TrendingUp className="size-3" /> Trending
+                          <TrendingUp className="size-3" /> {t("trending")}
                         </div>
                       )}
                       <button
@@ -179,15 +185,15 @@ export function SearchBar() {
                       >
                         <div className="min-w-0 flex-1">
                           <p className="text-sm font-medium text-foreground">
-                            <Highlight text={tool.title} query={query} />
+                            <Highlight text={getToolTitle(tool, toolMessages)} query={query} />
                           </p>
                           <p className="truncate text-xs text-muted-foreground">
-                            <Highlight text={tool.description} query={query} />
+                            <Highlight text={getToolDescription(tool, toolMessages)} query={query} />
                           </p>
                         </div>
                         <div className="flex shrink-0 items-center gap-2">
-                          <span className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-                            {cat?.label ?? tool.category}
+                          <span className="text-xs text-muted-foreground">
+                            {tCat(tool.category)}
                           </span>
                           <ArrowRight className={cn("size-3.5 transition-colors", i === cursor ? "text-primary" : "text-muted-foreground")} />
                         </div>
@@ -199,9 +205,9 @@ export function SearchBar() {
             ) : (
               <div className="px-4 py-5 text-center">
                 <p className="text-sm text-muted-foreground">
-                  No tools found for <span className="font-medium text-foreground">&ldquo;{query}&rdquo;</span>
+                  {t("noResults", { query })}
                 </p>
-                <p className="mt-1 text-xs text-muted-foreground">Try a different keyword</p>
+                <p className="mt-1 text-xs text-muted-foreground">{t("noResultsHint")}</p>
               </div>
             )}
           </div>
