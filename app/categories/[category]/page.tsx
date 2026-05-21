@@ -2,8 +2,9 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ChevronRight, ArrowRight } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 import { Navbar } from "@/components/layout/Navbar"
-import { toolRegistry, categoryMeta } from "@/lib/tools/registry"
+import { categoryMeta } from "@/lib/tools/registry"
 import { getToolsByCategory } from "@/lib/tools/utils"
 
 interface Props {
@@ -29,6 +30,9 @@ export default async function CategoryPage({ params }: Props) {
   const meta = categoryMeta[category]
   if (!meta) notFound()
 
+  const t = await getTranslations("categoryPage")
+  const tFeatured = await getTranslations("featured")
+  const tCat = await getTranslations("categoryLabels")
   const tools = getToolsByCategory(category as Parameters<typeof getToolsByCategory>[0])
 
   return (
@@ -36,20 +40,20 @@ export default async function CategoryPage({ params }: Props) {
       <Navbar />
       <main className="mx-auto w-full max-w-6xl px-4 py-8">
         <nav className="mb-8 flex items-center gap-1 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground">Home</Link>
+          <Link href="/" className="hover:text-foreground">{t("home")}</Link>
           <ChevronRight className="size-3.5" />
-          <span className="text-foreground">{meta.label}</span>
+          <span className="text-foreground">{tCat(category)}</span>
         </nav>
 
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground md:text-4xl">{meta.label}</h1>
+          <h1 className="text-3xl font-bold text-foreground md:text-4xl">{tCat(category)}</h1>
           <p className="mt-2 text-muted-foreground">{meta.description}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{tools.length} tool{tools.length !== 1 ? "s" : ""} available</p>
+          <p className="mt-1 text-sm text-muted-foreground">{t("toolsAvailable", { count: tools.length })}</p>
         </div>
 
         {tools.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border p-12 text-center">
-            <p className="text-muted-foreground">No tools in this category yet. Check back soon.</p>
+            <p className="text-muted-foreground">{t("noTools")}</p>
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -66,7 +70,7 @@ export default async function CategoryPage({ params }: Props) {
                 <p className="text-sm text-muted-foreground line-clamp-2">{tool.description}</p>
                 {tool.trending && (
                   <span className="w-fit rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
-                    Trending
+                    {tFeatured("trending")}
                   </span>
                 )}
               </Link>

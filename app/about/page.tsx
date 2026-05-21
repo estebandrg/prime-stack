@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Zap, Target, Shield, Gauge, Coffee, ArrowRight } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 import { Navbar } from "@/components/layout/Navbar"
 import { toolRegistry, categoryMeta } from "@/lib/tools/registry"
 
@@ -9,27 +10,15 @@ export const metadata: Metadata = {
   description: "PrimeStack is a free library of 100+ calculators and tools for fitness, looksmaxxing, finance and self-improvement. No signup, no BS.",
 }
 
-const values = [
-  {
-    icon: Target,
-    title: "Built for optimization",
-    desc: "Every tool answers a real question. No bloat, no filler.",
-  },
-  {
-    icon: Shield,
-    title: "100% free, forever",
-    desc: "No paywalls, no premium tier, no data collection.",
-  },
-  {
-    icon: Gauge,
-    title: "Instant results",
-    desc: "Every calculation is real-time. No loading spinners.",
-  },
-]
-
 const cats = Object.entries(categoryMeta).slice(0, 6)
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const t = await getTranslations("about")
+  const values = [
+    { icon: Target, title: t("valueTitle1"), desc: t("valueDesc1") },
+    { icon: Shield, title: t("valueTitle2"), desc: t("valueDesc2") },
+    { icon: Gauge,  title: t("valueTitle3"), desc: t("valueDesc3") },
+  ]
   return (
     <>
       <Navbar />
@@ -38,21 +27,19 @@ export default function AboutPage() {
           <span className="flex size-12 items-center justify-center rounded-2xl bg-primary">
             <Zap className="size-6 text-primary-foreground" />
           </span>
-          <h1 className="text-3xl font-bold text-foreground md:text-4xl">About PrimeStack</h1>
+          <h1 className="text-3xl font-bold text-foreground md:text-4xl">{t("title")}</h1>
           <p className="text-lg leading-relaxed text-muted-foreground">
-            A growing library of free calculators for people who want to optimize every aspect of their life — from the gym to the bank account.
+            {t("subtitle")}
           </p>
         </div>
 
         <div className="mb-8 rounded-xl border border-border bg-card p-6">
           <p className="leading-relaxed text-foreground">
-            Fitness. Looks. Finance. Sleep. Self-improvement. Every domain has dozens of questions
-            that need numbers.{" "}
-            <span className="font-medium text-primary">PrimeStack gives you the answers, fast.</span>
+            {t("body1")}{" "}
+            <span className="font-medium text-primary">{t("body1Highlight")}</span>
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            {toolRegistry.length}+ tools across {Object.keys(categoryMeta).length} categories —
-            and growing. No signup. No premium tier. No dark patterns. Just tools that work.
+            {t("body2", { count: toolRegistry.length, cats: Object.keys(categoryMeta).length })}
           </p>
         </div>
 
@@ -67,7 +54,7 @@ export default function AboutPage() {
         </div>
 
         <div className="mb-8">
-          <p className="mb-3 text-sm font-semibold text-foreground">Browse categories</p>
+          <p className="mb-3 text-sm font-semibold text-foreground">{t("browseCategories")}</p>
           <div className="flex flex-wrap gap-2">
             {cats.map(([slug, meta]) => (
               <Link
@@ -83,10 +70,9 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-xl border border-primary/20 bg-primary/5 p-6">
-          <p className="font-semibold text-foreground">Support the project</p>
+          <p className="font-semibold text-foreground">{t("supportTitle")}</p>
           <p className="mt-1.5 text-sm text-muted-foreground">
-            PrimeStack is free to use and always will be. If it helped you, consider buying me a
-            coffee — it keeps the servers running and new tools coming.
+            {t("supportDesc")}
           </p>
           <a
             href="https://buymeacoffee.com/primestack"
@@ -95,7 +81,7 @@ export default function AboutPage() {
             className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             <Coffee className="size-4" />
-            Buy me a coffee
+            {t("buyMeCoffee")}
           </a>
         </div>
       </main>
