@@ -1,0 +1,172 @@
+{
+  "nav": {
+    "fitness": "Fitness",
+    "nutrition": "Nutrition",
+    "selfImprovement": "Self Improvement",
+    "money": "Money",
+    "about": "About",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "badge": "{count}+ free tools",
+    "heading1": "Stack the tools.",
+    "heading2": "Build the best version",
+    "heading3": "of yourself.",
+    "desc": "Free calculators and tools for fitness, looksmaxxing, finance, self-improvement and more. No signup, no BS.",
+    "trending": "Trending:"
+  },
+  "stats": {
+    "freeTools": "Free Tools",
+    "categories": "Categories",
+    "freeForever": "Free Forever",
+    "zeroLabel": "Zero",
+    "zeroSignup": "Signup Required"
+  },
+  "search": {
+    "placeholder": "Search tools... (TDEE, body fat, sleep, macro...)",
+    "recentlyVisited": "Recently Visited",
+    "trendingTools": "Trending Tools",
+    "results": "{count, plural, one {# result} other {# results}}",
+    "noResults": "No tools found for \"{query}\"",
+    "noResultsHint": "Try a different keyword",
+    "trending": "Trending",
+    "clearSearch": "Clear search"
+  },
+  "categoryGrid": {
+    "title": "Browse by Category",
+    "tools": "{count} tools"
+  },
+  "featured": {
+    "title": "Trending Tools",
+    "viewAll": "View all",
+    "trending": "Trending",
+    "useTool": "Use tool"
+  },
+  "toolOfDay": {
+    "editorsPick": "Editor's Pick",
+    "tryItNow": "Try it now"
+  },
+  "allTools": {
+    "title": "All Tools",
+    "subtitle": "{tools} tools across {cats} categories",
+    "all": "All"
+  },
+  "footer": {
+    "desc": "{count}+ free calculators for fitness, looksmaxxing, finance and self-improvement. No signup. No BS.",
+    "buyMeCoffee": "Buy me a coffee",
+    "categories": "Categories",
+    "site": "Site",
+    "home": "Home",
+    "about": "About",
+    "freeTools": "All tools are 100% free",
+    "noAccount": "No account needed",
+    "copyright": "© {year} PrimeStack. All tools are free, no signup required.",
+    "tagline": "Built for men who want to optimize everything."
+  },
+  "calculator": {
+    "precisionCalculator": "Precision Calculator",
+    "resetDefaults": "Reset to defaults",
+    "share": "Share",
+    "copied": "Copied!",
+    "fillDetails": "Fill in your details to see results",
+    "comingSoon": "This tool type is coming soon.",
+    "relatedTools": "Related Tools",
+    "home": "Home"
+  },
+  "about": {
+    "title": "About PrimeStack",
+    "subtitle": "A growing library of free calculators for people who want to optimize every aspect of their life — from the gym to the bank account.",
+    "body1": "Fitness. Looks. Finance. Sleep. Self-improvement. Every domain has dozens of questions that need numbers.",
+    "body1Highlight": "PrimeStack gives you the answers, fast.",
+    "body2": "{count}+ tools across {cats} categories — and growing. No signup. No premium tier. No dark patterns. Just tools that work.",
+    "valueTitle1": "Built for optimization",
+    "valueDesc1": "Every tool answers a real question. No bloat, no filler.",
+    "valueTitle2": "100% free, forever",
+    "valueDesc2": "No paywalls, no premium tier, no data collection.",
+    "valueTitle3": "Instant results",
+    "valueDesc3": "Every calculation is real-time. No loading spinners.",
+    "browseCategories": "Browse categories",
+    "supportTitle": "Support the project",
+    "supportDesc": "PrimeStack is free to use and always will be. If it helped you, consider buying me a coffee — it keeps the servers running and new tools coming.",
+    "buyMeCoffee": "Buy me a coffee"
+  },
+  "categoryPage": {
+    "home": "Home",
+    "toolsAvailable": "{count, plural, one {# tool available} other {# tools available}}",
+    "noTools": "No tools in this category yet. Check back soon."
+  },
+  "notFound": {
+    "title": "Tool not found",
+    "desc": "This one doesn't exist yet — but maybe search for something close?",
+    "backHome": "Back to home"
+  },
+  "langSwitcher": {
+    "label": "Language"
+  },
+  "categoryDescriptions": {
+    "fitness": "BMI, TDEE, macros, strength & aesthetics",
+    "looksmaxxing": "Facial ratios, attractiveness scores & more",
+    "nutrition": "Meal planning, fiber, glycemic load & fasting",
+    "self-improvement": "Focus, sleep, productivity & habits",
+    "money": "Finance, investing, taxes & earnings",
+    "social": "Attraction, dating profile & social skills",
+    "ai": "Prompt generators, name generators & more",
+    "study": "GPA, pomodoro, grades & study planning",
+    "utilities": "Image tools, QR codes, PDF & converters",
+    "viral": "Fun tests, life expectancy & shareable results"
+  },
+  "toolInputs": {
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "age": "Age",
+    "weight": "Weight",
+    "height": "Height",
+    "activity": "Activity Level",
+    "goal": "Goal",
+    "calories": "Daily Calories",
+    "bodyFat": "Body Fat %",
+    "reps": "Reps",
+    "principal": "Initial Amount",
+    "rate": "Annual Interest Rate",
+    "years": "Time Period",
+    "compoundsPerYear": "Compound Frequency",
+    "monthlyViews": "Monthly Views",
+    "cpm": "CPM",
+    "bruto": "Gross Salary",
+    "usdValue": "Product Value (USD)",
+    "exchangeRate": "Exchange Rate",
+    "steps": "Daily Steps",
+    "duration": "Duration",
+    "met": "Intensity",
+    "protein": "Protein",
+    "carbs": "Carbohydrates",
+    "fat": "Fat",
+    "fastStart": "Fast Start (hour)",
+    "protocol": "Protocol",
+    "bedtime": "Bedtime (hour)",
+    "wakeTime": "Wake-up Time (hour)",
+    "tdee": "Your TDEE",
+    "deficit": "Daily Deficit",
+    "surplus": "Daily Surplus",
+    "multiplier": "Goal",
+    "distance": "Distance",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "proteinMultiplier": "Protein Target"
+  },
+  "categoryLabels": {
+    "fitness": "Fitness & Gym",
+    "looksmaxxing": "Looksmaxxing",
+    "nutrition": "Nutrition",
+    "self-improvement": "Self Improvement",
+    "money": "Money",
+    "social": "Social & Dating",
+    "ai": "AI & Internet",
+    "study": "Study",
+    "utilities": "Utilities",
+    "viral": "Viral Tools"
+  }
+}

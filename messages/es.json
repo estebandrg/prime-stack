@@ -1,0 +1,384 @@
+{
+  "nav": {
+    "fitness": "Fitness",
+    "nutrition": "Nutrición",
+    "selfImprovement": "Superación Personal",
+    "money": "Finanzas",
+    "about": "Acerca de",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "hero": {
+    "badge": "{count}+ herramientas gratis",
+    "heading1": "Usa las herramientas.",
+    "heading2": "Construye la mejor versión",
+    "heading3": "de ti mismo.",
+    "desc": "Calculadoras y herramientas gratuitas para fitness, físico, finanzas, superación personal y más. Sin registro, sin rodeos.",
+    "trending": "Tendencia:"
+  },
+  "stats": {
+    "freeTools": "Herramientas Gratis",
+    "categories": "Categorías",
+    "freeForever": "Gratis Siempre",
+    "zeroLabel": "Cero",
+    "zeroSignup": "Sin Registro"
+  },
+  "search": {
+    "placeholder": "Buscar herramientas... (TDEE, grasa corporal, sueño, macros...)",
+    "recentlyVisited": "Visitados Recientemente",
+    "trendingTools": "Herramientas en Tendencia",
+    "results": "{count, plural, one {# resultado} other {# resultados}}",
+    "noResults": "No se encontraron herramientas para \"{query}\"",
+    "noResultsHint": "Probá con otra palabra clave",
+    "trending": "Tendencia",
+    "clearSearch": "Limpiar búsqueda"
+  },
+  "categoryGrid": {
+    "title": "Explorar por Categoría",
+    "tools": "{count} herramientas"
+  },
+  "featured": {
+    "title": "Herramientas en Tendencia",
+    "viewAll": "Ver todas",
+    "trending": "Tendencia",
+    "useTool": "Usar herramienta"
+  },
+  "toolOfDay": {
+    "editorsPick": "Elección del Editor",
+    "tryItNow": "Probala ahora"
+  },
+  "allTools": {
+    "title": "Todas las Herramientas",
+    "subtitle": "{tools} herramientas en {cats} categorías",
+    "all": "Todas"
+  },
+  "footer": {
+    "desc": "{count}+ calculadoras gratuitas para fitness, físico, finanzas y superación personal. Sin registro. Sin rodeos.",
+    "buyMeCoffee": "Invitame un café",
+    "categories": "Categorías",
+    "site": "Sitio",
+    "home": "Inicio",
+    "about": "Acerca de",
+    "freeTools": "Todas las herramientas son 100% gratis",
+    "noAccount": "Sin cuenta necesaria",
+    "copyright": "© {year} PrimeStack. Todas las herramientas son gratuitas, sin registro.",
+    "tagline": "Hecho para hombres que quieren optimizar todo."
+  },
+  "calculator": {
+    "precisionCalculator": "Calculadora de Precisión",
+    "resetDefaults": "Restablecer valores",
+    "share": "Compartir",
+    "copied": "¡Copiado!",
+    "fillDetails": "Completá tus datos para ver los resultados",
+    "comingSoon": "Este tipo de herramienta llega pronto.",
+    "relatedTools": "Herramientas Relacionadas",
+    "home": "Inicio"
+  },
+  "about": {
+    "title": "Acerca de PrimeStack",
+    "subtitle": "Una biblioteca creciente de calculadoras gratuitas para quienes quieren optimizar cada aspecto de su vida — del gimnasio a la cuenta bancaria.",
+    "body1": "Fitness. Físico. Finanzas. Sueño. Superación personal. Cada área tiene docenas de preguntas que necesitan números.",
+    "body1Highlight": "PrimeStack te da las respuestas, rápido.",
+    "body2": "{count}+ herramientas en {cats} categorías — y creciendo. Sin registro. Sin costo. Sin trucos oscuros. Solo herramientas que funcionan.",
+    "valueTitle1": "Hecho para optimizar",
+    "valueDesc1": "Cada herramienta responde una pregunta real. Sin relleno.",
+    "valueTitle2": "100% gratis, siempre",
+    "valueDesc2": "Sin muros de pago, sin tier premium, sin recolección de datos.",
+    "valueTitle3": "Resultados instantáneos",
+    "valueDesc3": "Cada cálculo es en tiempo real. Sin pantallas de carga.",
+    "browseCategories": "Explorar categorías",
+    "supportTitle": "Apoya el proyecto",
+    "supportDesc": "PrimeStack es gratis y siempre lo será. Si te ayudó, considerá invitarme un café — mantiene los servidores encendidos y nuevas herramientas en camino.",
+    "buyMeCoffee": "Invitame un café"
+  },
+  "categoryPage": {
+    "home": "Inicio",
+    "toolsAvailable": "{count, plural, one {# herramienta disponible} other {# herramientas disponibles}}",
+    "noTools": "Todavía no hay herramientas en esta categoría. Volvé pronto."
+  },
+  "notFound": {
+    "title": "Herramienta no encontrada",
+    "desc": "Esta todavía no existe — ¿pero quizás buscas algo parecido?",
+    "backHome": "Volver al inicio"
+  },
+  "langSwitcher": {
+    "label": "Idioma"
+  },
+  "categoryDescriptions": {
+    "fitness": "IMC, TDEE, macros, fuerza y estética",
+    "looksmaxxing": "Ratios faciales, puntuaciones de atractivo y más",
+    "nutrition": "Planificación de comidas, fibra, carga glucémica y ayuno",
+    "self-improvement": "Enfoque, sueño, productividad y hábitos",
+    "money": "Finanzas, inversiones, impuestos y ganancias",
+    "social": "Atracción, perfil de citas y habilidades sociales",
+    "ai": "Generadores de prompts, nombres y más",
+    "study": "GPA, pomodoro, notas y planificación de estudio",
+    "utilities": "Herramientas de imagen, QR codes, PDF y convertidores",
+    "viral": "Tests divertidos, esperanza de vida y resultados compartibles"
+  },
+  "toolInputs": {
+    "gender": "Género",
+    "male": "Hombre",
+    "female": "Mujer",
+    "age": "Edad",
+    "weight": "Peso",
+    "height": "Altura",
+    "activity": "Nivel de Actividad",
+    "goal": "Objetivo",
+    "calories": "Calorías Diarias",
+    "bodyFat": "% Grasa Corporal",
+    "reps": "Repeticiones",
+    "principal": "Monto Inicial",
+    "rate": "Tasa de Interés Anual",
+    "years": "Período",
+    "compoundsPerYear": "Frecuencia de Capitalización",
+    "monthlyViews": "Vistas Mensuales",
+    "cpm": "CPM",
+    "bruto": "Sueldo Bruto",
+    "usdValue": "Valor del Producto",
+    "exchangeRate": "Tipo de Cambio",
+    "steps": "Pasos Diarios",
+    "duration": "Duración",
+    "met": "Intensidad",
+    "protein": "Proteínas",
+    "carbs": "Carbohidratos",
+    "fat": "Grasas",
+    "fastStart": "Inicio del Ayuno (hora)",
+    "protocol": "Protocolo",
+    "bedtime": "Hora de Dormir",
+    "wakeTime": "Hora de Despertar",
+    "tdee": "Tu TDEE",
+    "deficit": "Déficit Diario",
+    "surplus": "Superávit Diario",
+    "multiplier": "Objetivo",
+    "distance": "Distancia",
+    "hours": "Horas",
+    "minutes": "Minutos",
+    "seconds": "Segundos",
+    "proteinMultiplier": "Objetivo de Proteína",
+    "sedentary (desk job, no exercise)": "Sedentario (sin ejercicio)",
+    "lightly active (1-3x/week)": "Poco activo (1-3x/semana)",
+    "moderately active (3-5x/week)": "Moderadamente activo (3-5x/semana)",
+    "very active (6-7x/week)": "Muy activo (6-7x/semana)",
+    "athlete (2x/day)": "Atleta (2x/día)",
+    "sedentary": "Sedentario",
+    "lightly active": "Poco activo",
+    "moderately active": "Moderadamente activo",
+    "very active": "Muy activo",
+    "lose weight (cut)": "Perder peso (déficit)",
+    "maintain weight": "Mantener peso",
+    "gain muscle (bulk)": "Ganar músculo (volumen)",
+    "sedentary (desk job)": "Sedentario (escritorio)",
+    "lightly active (1–3x/week)": "Poco activo (1–3x/semana)",
+    "moderately active (3–5x/week)": "Moderadamente activo (3–5x/semana)",
+    "mild (250 kcal) — slower, easier": "Leve (250 kcal) — más lento y fácil",
+    "moderate (500 kcal) — recommended": "Moderado (500 kcal) — recomendado",
+    "aggressive (750 kcal)": "Agresivo (750 kcal)",
+    "lean bulk (100 kcal)": "Volumen limpio (100 kcal)",
+    "moderate bulk (200 kcal)": "Volumen moderado (200 kcal)",
+    "standard bulk (300 kcal)": "Volumen estándar (300 kcal)",
+    "250 kcal — slow cut": "250 kcal — definición lenta",
+    "500 kcal — standard cut": "500 kcal — definición estándar",
+    "750 kcal — aggressive cut": "750 kcal — definición agresiva",
+    "easy (leisure riding)": "Fácil (paseo tranquilo)",
+    "moderate (12–14 mph)": "Moderado (12–14 mph)",
+    "intense (16+ mph)": "Intenso (16+ mph)",
+    "12:12 — beginner": "12:12 — principiante",
+    "14:10 — easy": "14:10 — fácil",
+    "16:8 — standard": "16:8 — estándar",
+    "18:6 — advanced": "18:6 — avanzado",
+    "20:4 — warrior diet": "20:4 — dieta guerrero",
+    "annually": "Anualmente",
+    "quarterly": "Trimestralmente",
+    "monthly": "Mensualmente"
+  },
+  "formulaLabels": {
+    "CALORIES / DAY": "CALORÍAS / DÍA",
+    "kcal/day": "kcal/día",
+    "KCAL / DAY": "KCAL / DÍA",
+    "BMI": "IMC",
+    "% BODY FAT": "% GRASA CORPORAL",
+    "KG LEAN MASS": "KG MASA MAGRA",
+    "G / DAY": "G / DÍA",
+    "LITERS / DAY": "LITROS / DÍA",
+    "KCAL BURNED": "KCAL QUEMADAS",
+    "FAST ENDS AT": "AYUNO TERMINA A LAS",
+    "OPTIMAL WAKE": "DESPERTAR ÓPTIMO",
+    "IDEAL BEDTIME": "HORA IDEAL PARA DORMIR",
+    "Maintenance": "Mantenimiento",
+    "Bulk Target": "Objetivo de Volumen",
+    "Cut Target": "Objetivo de Definición",
+    "Daily Calories": "Calorías Diarias",
+    "Body Fat": "Grasa Corporal",
+    "Lean Body Mass": "Masa Magra",
+    "Daily Protein": "Proteína Diaria",
+    "Daily Water": "Agua Diaria",
+    "Calories Burned": "Calorías Quemadas",
+    "Meal Calories": "Calorías de la Comida",
+    "Your Pace": "Tu Ritmo",
+    "Break Your Fast": "Rompe el Ayuno",
+    "Best Wake Time": "Mejor Hora para Despertarse",
+    "Go to Bed At": "Hora de Dormir",
+    "Cutting": "Definición",
+    "Bulking": "Volumen",
+    "g protein": "g proteínas",
+    "g carbs": "g carbohidratos",
+    "g fat": "g grasas",
+    "Lower range": "Rango inferior",
+    "Upper range": "Rango superior",
+    "Lean Mass": "Masa Magra",
+    "Fat Mass": "Masa Grasa",
+    "Body Fat %": "% Grasa Corporal",
+    "Minimum": "Mínimo",
+    "Maximum": "Máximo",
+    "Glasses": "Vasos",
+    "Base Intake": "Consumo Base",
+    "Weekly Loss": "Pérdida Semanal",
+    "Monthly Loss": "Pérdida Mensual",
+    "Weekly Gain": "Ganancia Semanal",
+    "Monthly Gain": "Ganancia Mensual",
+    "Min Protein": "Proteína Mínima",
+    "Pace per Mile": "Ritmo por Milla",
+    "Speed": "Velocidad",
+    "Per Hour": "Por Hora",
+    "Fat Burned": "Grasa Quemada",
+    "Distance": "Distancia",
+    "From Protein": "De Proteínas",
+    "From Carbs": "De Carbohidratos",
+    "Eating starts": "Inicio alimentación",
+    "Eating window": "Ventana alimentaria",
+    "6h sleep": "6h sueño",
+    "9h sleep": "9h sueño",
+    "Interest earned ($)": "Intereses ganados ($)",
+    "Principal ($)": "Capital ($)",
+    "Monetizable views": "Vistas monetizables",
+    "To maintain your current weight": "Para mantener tu peso actual",
+    "Muscle, bone, organs and water": "Músculo, huesos, órganos y agua",
+    "Including activity adjustment": "Incluyendo ajuste de actividad",
+    "Devine formula": "Fórmula de Devine",
+    "Epley formula": "Fórmula de Epley",
+    "Basal Metabolic Rate — calories burned at complete rest": "Tasa Metabólica Basal — calorías quemadas en reposo total"
+  },
+  "toolData": {
+    "tdee-calculator": {
+      "title": "Calculadora TDEE",
+      "description": "Calculá tu Gasto Total de Energía Diaria según edad, peso, altura y nivel de actividad."
+    },
+    "calorie-calculator": {
+      "title": "Calculadora de Calorías",
+      "description": "Encontrá tu objetivo calórico diario según tu meta: déficit, mantenimiento o superávit."
+    },
+    "macro-calculator": {
+      "title": "Calculadora de Macros",
+      "description": "Calculá tu distribución ideal de proteínas, carbohidratos y grasas para tu objetivo calórico."
+    },
+    "bmi-calculator": {
+      "title": "Calculadora de IMC",
+      "description": "Calculá tu Índice de Masa Corporal y verificá si estás en un rango de peso saludable."
+    },
+    "bmr-calculator": {
+      "title": "Calculadora de TMB",
+      "description": "Calculá tu Tasa Metabólica Basal — las calorías que tu cuerpo quema en reposo total."
+    },
+    "ffmi-calculator": {
+      "title": "Calculadora FFMI",
+      "description": "Calculá tu Índice de Masa Libre de Grasa para estimar tu potencial muscular natural."
+    },
+    "one-rep-max-calculator": {
+      "title": "Calculadora de 1RM",
+      "description": "Estimá tu repetición máxima para cualquier ejercicio y obtené tu tabla de porcentajes."
+    },
+    "ideal-weight-calculator": {
+      "title": "Calculadora de Peso Ideal",
+      "description": "Encontrá tu rango de peso ideal según altura, género y tamaño de estructura ósea."
+    },
+    "compound-interest-calculator": {
+      "title": "Calculadora de Interés Compuesto",
+      "description": "Vé cómo crece tu inversión con el tiempo gracias al poder del interés compuesto."
+    },
+    "salary-calculator-argentina": {
+      "title": "Calculadora Sueldo Neto Argentina",
+      "description": "Calculá tu sueldo neto en Argentina con todos los descuentos de ley."
+    },
+    "import-tax-argentina": {
+      "title": "Calculadora Impuesto Importación Argentina",
+      "description": "Calculá cuánto vas a pagar de impuestos al importar un producto a Argentina."
+    },
+    "youtube-earnings-calculator": {
+      "title": "Calculadora de Ingresos de YouTube",
+      "description": "Estimá cuánto gana un canal de YouTube según sus vistas y CPM."
+    },
+    "body-fat-calculator": {
+      "title": "Calculadora de Grasa Corporal",
+      "description": "Estimá tu porcentaje de grasa corporal y masa magra usando la fórmula de Deurenberg."
+    },
+    "protein-intake-calculator": {
+      "title": "Calculadora de Proteínas",
+      "description": "Calculá tu ingesta diaria óptima de proteínas según tu peso corporal y objetivo de entrenamiento."
+    },
+    "water-intake-calculator": {
+      "title": "Calculadora de Hidratación",
+      "description": "Descubrí cuánta agua deberías beber al día según tu peso y nivel de actividad."
+    },
+    "calorie-deficit-calculator": {
+      "title": "Calculadora de Déficit Calórico",
+      "description": "Calculá tu objetivo calórico diario y la pérdida de grasa semanal según tu déficit."
+    },
+    "bulking-calculator": {
+      "title": "Calculadora de Volumen",
+      "description": "Encontrá tu superávit calórico óptimo para ganancias musculares con mínima grasa acumulada."
+    },
+    "cutting-calculator": {
+      "title": "Calculadora de Definición",
+      "description": "Obtené tus calorías de definición, pérdida de grasa semanal y proteína mínima para preservar músculo."
+    },
+    "pace-calculator": {
+      "title": "Calculadora de Ritmo",
+      "description": "Calculá tu ritmo de carrera o caminata por km y por milla desde distancia y tiempo."
+    },
+    "running-pace-calculator": {
+      "title": "Calculadora de Ritmo de Carrera",
+      "description": "Calculá tu ritmo, velocidad y split por milla desde cualquier distancia y tiempo de llegada."
+    },
+    "cycling-calorie-calculator": {
+      "title": "Calculadora de Calorías en Ciclismo",
+      "description": "Estimá las calorías quemadas en bicicleta según tu peso, duración e intensidad."
+    },
+    "steps-to-calories-calculator": {
+      "title": "Pasos a Calorías",
+      "description": "Convertí tu conteo diario de pasos en calorías quemadas y distancia recorrida."
+    },
+    "lean-body-mass-calculator": {
+      "title": "Calculadora de Masa Magra",
+      "description": "Calculá tu masa magra y porcentaje de grasa corporal estimado usando la fórmula Boer."
+    },
+    "meal-calorie-calculator": {
+      "title": "Calculadora de Calorías por Comida",
+      "description": "Calculá las calorías totales de una comida a partir de sus proteínas, carbohidratos y grasas."
+    },
+    "intermittent-fasting-calculator": {
+      "title": "Calculadora de Ayuno Intermitente",
+      "description": "Calculá tu ventana de ayuno y alimentación para cualquier protocolo IF (12:12, 16:8, 18:6, 20:4)."
+    },
+    "sleep-calculator": {
+      "title": "Calculadora de Sueño",
+      "description": "Encontrá los mejores horarios para despertarte según tu hora de dormir y ciclos de sueño de 90 min."
+    },
+    "wake-up-cycle-calculator": {
+      "title": "Calculadora de Ciclos de Sueño",
+      "description": "Calculá los horarios óptimos para dormirte y despertar descansado a la hora que quieras."
+    }
+  },
+  "categoryLabels": {
+    "fitness": "Fitness & Gym",
+    "looksmaxxing": "Looksmaxxing",
+    "nutrition": "Nutrición",
+    "self-improvement": "Superación Personal",
+    "money": "Finanzas",
+    "social": "Social & Citas",
+    "ai": "IA & Internet",
+    "study": "Estudio",
+    "utilities": "Utilidades",
+    "viral": "Herramientas Virales"
+  }
+}
