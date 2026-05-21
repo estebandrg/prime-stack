@@ -4,10 +4,10 @@ import { buildMetadata } from "@/lib/seo/metadata"
 import { ToolPage } from "@/components/tools/ToolPage"
 import { Navbar } from "@/components/layout/Navbar"
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = { params: Promise<{ locale: string; slug: string }> }
 
 export async function generateStaticParams() {
-  return toolRegistry.map((t) => ({ slug: t.slug }))
+  return toolRegistry.map((tool) => ({ slug: tool.slug }))
 }
 
 export async function generateMetadata({ params }: Props) {
