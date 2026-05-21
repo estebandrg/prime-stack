@@ -1,14 +1,15 @@
 import { BarChart3, Zap, Shield, Unlock } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 import { toolRegistry, categoryMeta } from "@/lib/tools/registry"
 
-const stats = [
-  { icon: BarChart3, value: `${toolRegistry.length}+`, label: "Free Tools" },
-  { icon: Zap, value: `${Object.keys(categoryMeta).length}`, label: "Categories" },
-  { icon: Shield, value: "100%", label: "Free Forever" },
-  { icon: Unlock, value: "Zero", label: "Signup Required" },
-]
-
-export function StatsBar() {
+export async function StatsBar() {
+  const t = await getTranslations("stats")
+  const stats = [
+    { icon: BarChart3, value: `${toolRegistry.length}+`, label: t("freeTools") },
+    { icon: Zap, value: `${Object.keys(categoryMeta).length}`, label: t("categories") },
+    { icon: Shield, value: "100%", label: t("freeForever") },
+    { icon: Unlock, value: t("zeroLabel"), label: t("zeroSignup") },
+  ]
   return (
     <div className="border-y border-border bg-muted/20 px-4 py-4">
       <div className="mx-auto grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">

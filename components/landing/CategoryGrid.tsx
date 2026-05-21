@@ -1,4 +1,5 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
+import { getTranslations } from "next-intl/server"
 import {
   Dumbbell,
   Sparkles,
@@ -11,8 +12,7 @@ import {
   Wrench,
   Flame,
 } from "lucide-react"
-import { categoryMeta } from "@/lib/tools/registry"
-import { toolRegistry } from "@/lib/tools/registry"
+import { categoryMeta, toolRegistry } from "@/lib/tools/registry"
 import type { ToolCategory } from "@/lib/tools/types"
 
 const iconMap: Record<string, React.ElementType> = {
@@ -34,11 +34,13 @@ function getCategoryCount(cat: ToolCategory) {
   return toolRegistry.filter((t) => t.category === cat).length
 }
 
-export function CategoryGrid() {
+export async function CategoryGrid() {
+  const t = await getTranslations("categoryGrid")
+  const tCat = await getTranslations("categoryLabels")
   return (
     <section className="px-4 py-12">
       <div className="mx-auto max-w-6xl">
-        <h2 className="mb-6 text-xl font-semibold text-foreground">Browse by Category</h2>
+        <h2 className="mb-6 text-xl font-semibold text-foreground">{t("title")}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {categories.map(([slug, meta]) => {
             const Icon = iconMap[meta.icon] ?? Dumbbell
@@ -53,9 +55,9 @@ export function CategoryGrid() {
                   <Icon className="size-4 text-primary" />
                 </span>
                 <div>
-                  <p className="text-sm font-medium text-foreground">{meta.label}</p>
+                  <p className="text-sm font-medium text-foreground">{tCat(slug)}</p>
                   {count > 0 && (
-                    <p className="text-xs text-muted-foreground">{count} tools</p>
+                    <p className="text-xs text-muted-foreground">{t("tools", { count })}</p>
                   )}
                 </div>
               </Link>
