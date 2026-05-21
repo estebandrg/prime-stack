@@ -1,18 +1,20 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Zap } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher"
 import { MobileMenuToggle } from "./MobileMenuToggle"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-const navLinks = [
-  { href: "/categories/fitness", label: "Fitness" },
-  { href: "/categories/nutrition", label: "Nutrition" },
-  { href: "/categories/self-improvement", label: "Self Improvement" },
-  { href: "/categories/money", label: "Money" },
-]
-
-export function Navbar() {
+export async function Navbar() {
+  const t = await getTranslations("nav")
+  const navLinks = [
+    { href: "/categories/fitness", label: t("fitness") },
+    { href: "/categories/nutrition", label: t("nutrition") },
+    { href: "/categories/self-improvement", label: t("selfImprovement") },
+    { href: "/categories/money", label: t("money") },
+  ]
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
@@ -46,8 +48,9 @@ export function Navbar() {
               "hidden text-muted-foreground hover:text-foreground md:inline-flex"
             )}
           >
-            About
+            {t("about")}
           </Link>
+          <LanguageSwitcher />
           <ThemeToggle />
           <MobileMenuToggle />
         </div>

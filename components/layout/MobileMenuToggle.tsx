@@ -1,20 +1,22 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Menu, X, Coffee } from "lucide-react"
-
-const navLinks = [
-  { href: "/categories/fitness", label: "Fitness" },
-  { href: "/categories/nutrition", label: "Nutrition" },
-  { href: "/categories/self-improvement", label: "Self Improvement" },
-  { href: "/categories/money", label: "Money" },
-  { href: "/about", label: "About" },
-]
+import { useTranslations } from "next-intl"
 
 const COFFEE_URL = "https://buymeacoffee.com/primestack"
 
 export function MobileMenuToggle() {
+  const t = useTranslations("nav")
+  const tFooter = useTranslations("footer")
+  const navLinks = [
+    { href: "/categories/fitness", label: t("fitness") },
+    { href: "/categories/nutrition", label: t("nutrition") },
+    { href: "/categories/self-improvement", label: t("selfImprovement") },
+    { href: "/categories/money", label: t("money") },
+    { href: "/about", label: t("about") },
+  ]
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function MobileMenuToggle() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:hidden"
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? t("closeMenu") : t("openMenu")}
         aria-expanded={open}
       >
         {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -63,7 +65,7 @@ export function MobileMenuToggle() {
               className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
             >
               <Coffee className="size-4" />
-              Buy me a coffee
+              {tFooter("buyMeCoffee")}
             </a>
           </div>
         </div>

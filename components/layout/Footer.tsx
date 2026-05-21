@@ -1,10 +1,13 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Zap, Coffee } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 import { categoryMeta, toolRegistry } from "@/lib/tools/registry"
 
 const COFFEE_URL = "https://buymeacoffee.com/primestack"
 
-export function Footer() {
+export async function Footer() {
+  const t = await getTranslations("footer")
+  const tCat = await getTranslations("categoryLabels")
   const year = new Date().getFullYear()
   const cats = Object.entries(categoryMeta).slice(0, 8)
 
@@ -20,7 +23,7 @@ export function Footer() {
               PrimeStack
             </Link>
             <p className="max-w-xs text-sm text-muted-foreground">
-              {toolRegistry.length}+ free calculators for fitness, looksmaxxing, finance and self-improvement. No signup. No BS.
+              {t("desc", { count: toolRegistry.length })}
             </p>
             <a
               href={COFFEE_URL}
@@ -29,12 +32,12 @@ export function Footer() {
               className="inline-flex w-fit items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-all hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
             >
               <Coffee className="size-4" />
-              Buy me a coffee
+              {t("buyMeCoffee")}
             </a>
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Categories</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("categories")}</p>
             <div className="grid grid-cols-2 gap-x-4 gap-y-2">
               {cats.map(([slug, meta]) => (
                 <Link
@@ -42,26 +45,26 @@ export function Footer() {
                   href={`/categories/${slug}`}
                   className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  {meta.label}
+                  {tCat(slug)}
                 </Link>
               ))}
             </div>
           </div>
 
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Site</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("site")}</p>
             <div className="flex flex-col gap-2">
-              <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Home</Link>
-              <Link href="/about" className="text-sm text-muted-foreground transition-colors hover:text-foreground">About</Link>
-              <span className="text-sm text-muted-foreground">All tools are 100% free</span>
-              <span className="text-sm text-muted-foreground">No account needed</span>
+              <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">{t("home")}</Link>
+              <Link href="/about" className="text-sm text-muted-foreground transition-colors hover:text-foreground">{t("about")}</Link>
+              <span className="text-sm text-muted-foreground">{t("freeTools")}</span>
+              <span className="text-sm text-muted-foreground">{t("noAccount")}</span>
             </div>
           </div>
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-center sm:flex-row sm:text-left">
-          <p className="text-xs text-muted-foreground">© {year} PrimeStack. All tools are free, no signup required.</p>
-          <p className="text-xs text-muted-foreground">Built for men who want to optimize everything.</p>
+          <p className="text-xs text-muted-foreground">{t("copyright", { year })}</p>
+          <p className="text-xs text-muted-foreground">{t("tagline")}</p>
         </div>
       </div>
     </footer>
